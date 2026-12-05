@@ -29,6 +29,22 @@
     --text: #17131f; --muted: #4b4459; --accent: #1d4ed8; --accent-ink: #ffffff;
     --hero-fade: 246, 244, 250;
   }
+  .hide{
+    visibility: hidden;
+  }
+  .show{
+    visibility: visible;
+  }
+  .filterButton{
+    font-weight: 700; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); 
+  }
+
+  .filterBuddhaJones{
+  }
+
+  .filterPetrolAd{
+  }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -233,7 +249,7 @@
           <div class="body">
             <p class="role">Lead programmer, group project</p>
             <p>Numerical Num-Nums is a simple edutainment game that teaches basic fraction mathematics. This was a group project in which I played the role of the lead programmer, creating the system for generating the current set of questions.</p>
-            <button class="more" type="button" data-img="img/nn-1.webp" data-alt="Numerical Num-Nums screenshot, a purple starfield">View screenshot</button>
+            <button class="more" type="button" data-img="img/nn-1.webp" data-alt="Numerical Num-Nums screenshot, a purple starfield">View Trailer</button>
           </div>
         </article>
         <article class="card">
@@ -253,7 +269,7 @@
         <h2 id="cap-h">Game Capture Work</h2>
         <p>Trailers I captured gameplay for.</p>
       </div>
-      <ul class="studios" aria-label="Studios"><li>Buddha Jones</li><li>Petrol Advertising</li></ul>
+      <div class="studios" aria-label="Studios"> Filter: <button class=".filterButton">Buddha Jones</button><button>Petrol Advertising</button></div>
       <ul class="cap" id="cap-list"></ul>
     </div>
   </section>
@@ -313,17 +329,17 @@
 (function () {
   /* capture reel, in the order his site lists them */
   var CAP = [
-    ['UBaE4K_cUHo', 'Monopoly Star Wars Heroes vs. Villains, Gameplay Overview Trailer'],
-    ['f0eA9zfwrRA', 'State of Decay 3, Early Access Release Date Reveal Trailer'],
-    ['kfDcQB6KPME', 'Season 05 Launch Trailer, Call of Duty Warzone and Black Ops 7'],
-    ['ZRA24kqGCg8', 'Monopoly Star Wars Heroes vs. Villains, Launch Trailer'],
-    ['eoLOzgHvKxQ', 'State of Decay 3 Official Gameplay Reveal, Xbox Games Showcase 2026'],
-    ['5y4Le4sMtMk', 'Kiln, Official Launch Trailer'],
-    ['1amEFzuQdxw', 'Ready or Not, The Fifth Gate Official Launch Trailer'],
-    ['MS-5d-WuJFY', 'Squad is Coming to Console, Announcement Trailer'],
-    ['VEXxEH8NQe0', 'Little Nightmares III, Alone Trailer'],
-    ['5xrVTBvS7o0', 'DEFECT, Gameplay Reveal Trailer'],
-    ['O0d9sqm5LX0', 'DEFECT, Extended Gameplay Reveal Trailer']
+    ['UBaE4K_cUHo', 'Monopoly Star Wars Heroes vs. Villains | Gameplay Overview Trailer'],
+    ['f0eA9zfwrRA', 'State of Decay 3 | Early Access Release Date Reveal Trailer'],
+    ['kfDcQB6KPME', 'Season 05 Launch Trailer | Call of Duty Warzone and Black Ops 7'],
+    ['ZRA24kqGCg8', 'Monopoly Star Wars Heroes vs. Villains | Launch Trailer'],
+    ['eoLOzgHvKxQ', 'State of Decay 3 Official Gameplay Reveal | Xbox Games Showcase 2026'],
+    ['5y4Le4sMtMk', 'Kiln | Official Launch Trailer'],
+    ['1amEFzuQdxw', 'Ready or Not | The Fifth Gate Official Launch Trailer'],
+    ['MS-5d-WuJFY', 'Squad is Coming to Console | Announcement Trailer'],
+    ['VEXxEH8NQe0', 'Little Nightmares III | Alone Trailer'],
+    ['5xrVTBvS7o0', 'DEFECT | Gameplay Reveal Trailer'],
+    ['O0d9sqm5LX0', 'DEFECT | Extended Gameplay Reveal Trailer'],
   ];
   var list = document.getElementById('cap-list');
   CAP.forEach(function (c, i) {

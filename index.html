@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jeremy Barretta, Game Designer</title>
+<meta name="description" content="Jeremy Barretta is a Los Angeles based game designer specializing in systems and narrative design.">
+<meta name="theme-color" content="#0e0c15" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230e0c15'/%3E%3Ctext%20x='32'%20y='42'%20font-family='Georgia,serif'%20font-size='28'%20font-weight='700'%20text-anchor='middle'%20fill='%237cc4ff'%3EJ.B%3C/text%3E%3C/svg%3E" />
+<!--
+  All content and images are his, copied from his public site. His phone
+  number appears on the Wix site and is deliberately left out here.
+  Everything is inline and every image is local, so nothing leaves the origin
+  until a visitor clicks an outbound link.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e0c15; --bg2: #17141f; --card: #1d1928; --line: #2e2940;
+    --text: #efebf6; --muted: #bdb5cc; --accent: #7cc4ff; --accent-ink: #0e0c15;
+    --hero-fade: 14, 12, 21;
+    --radius: 18px;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f4fa; --bg2: #ece8f3; --card: #ffffff; --line: #d9d3e4;
+    --text: #17131f; --muted: #4b4459; --accent: #1d4ed8; --accent-ink: #ffffff;
+    --hero-fade: 246, 244, 250;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; z-index: 50; }
+  .skip:focus { left: 8px; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(var(--hero-fade), .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; flex-wrap: wrap; }
+  .mark { font: 800 22px/1 var(--display); letter-spacing: .06em; color: var(--text); text-decoration: none; margin-right: auto; }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 10px; border-radius: 10px; }
+  .nav a:hover { background: var(--card); }
+  .theme { font: 600 14px/1 var(--sans); color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; min-height: 40px; cursor: pointer; }
+  @media (max-width: 560px) { .nav { order: 3; width: 100%; justify-content: space-between; padding-bottom: 6px; } .nav a { padding: 8px 6px; } }
+
+  /* hero */
+  .hero { position: relative; min-height: min(88vh, 860px); display: flex; align-items: flex-end; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--hero-fade)) 0%, rgba(var(--hero-fade), .97) 30%, rgba(var(--hero-fade), .6) 62%, rgba(var(--hero-fade), .15) 100%); }
+  @media (min-width: 900px) { .hero::after { background: linear-gradient(to top, rgb(var(--hero-fade)) 0%, rgba(var(--hero-fade), 0) 40%), linear-gradient(to right, rgb(var(--hero-fade)) 0%, rgba(var(--hero-fade), .94) 38%, rgba(var(--hero-fade), .35) 70%, rgba(var(--hero-fade), .1) 100%); } }
+  .hero .wrap { position: relative; z-index: 1; padding: 120px 0 56px; }
+  .kicker { font: 700 14px/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font: 800 clamp(48px, 13vw, 128px)/.92 var(--display); letter-spacing: -.01em; margin: 0 0 18px; text-transform: uppercase; }
+  .lede { font-size: clamp(19px, 2.4vw, 24px); max-width: 34ch; margin: 0 0 28px; color: var(--text); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); transition: transform .15s ease, background .15s ease; }
+  .btn.solid { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--text); background: transparent; }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* sections */
+  section { padding: 84px 0; }
+  section.alt { background: var(--bg2); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+  h2 { font: 800 clamp(34px, 6vw, 60px)/1 var(--display); text-transform: uppercase; margin: 0; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 46ch; }
+  h3 { font: 800 clamp(28px, 4vw, 40px)/1.05 var(--display); text-transform: uppercase; margin: 0 0 10px; }
+
+  /* featured projects */
+  .feature { display: grid; gap: 28px; align-items: center; margin-bottom: 72px; }
+  .feature:last-child { margin-bottom: 0; }
+  @media (min-width: 900px) { .feature { grid-template-columns: 1.2fr 1fr; gap: 48px; } .feature.flip .art { order: 2; } }
+  .art { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .art img { width: 100%; aspect-ratio: 1200 / 724; object-fit: cover; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); }
+  .num { font: 800 15px/1 var(--display); color: var(--accent); letter-spacing: .2em; margin: 0 0 8px; }
+  .feature p { color: var(--muted); margin: 0 0 20px; }
+  .feature .ctas { margin-bottom: 22px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .shot { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: var(--card); cursor: zoom-in; transition: border-color .15s ease, transform .15s ease; }
+  .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .shot:hover, .shot:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+
+  /* project grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .card .logo { background: #000; aspect-ratio: 16 / 7; display: grid; place-items: center; padding: 18px; }
+  .card .logo img { max-height: 100%; width: auto; object-fit: contain; }
+  .card .body { padding: 20px 22px 24px; }
+  .card .body p { margin: 0 0 14px; color: var(--muted); }
+  .card .role { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+  .card a.more { font-weight: 700; text-decoration: none; }
+  .card a.more::after { content: ""; position: absolute; inset: 0; }
+  .card button.more { font: 700 16px/1.4 var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: zoom-in; }
+  .card button.more::after { content: ""; position: absolute; inset: 0; }
+
+  /* capture */
+  .studios { display: flex; flex-wrap: wrap; gap: 10px; margin: -14px 0 30px; padding: 0; list-style: none; }
+  .studios li { font-weight: 700; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  .cap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+  @media (max-width: 600px) { .cap { grid-template-columns: 1fr 1fr; gap: 14px; } .cap span.t { font-size: 14px; } .cap .play { width: 32px; height: 32px; right: 6px; bottom: 6px; } }
+  .cap a { display: block; color: var(--text); text-decoration: none; border-radius: 14px; }
+  .cap .thumb { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .cap img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .3s ease; }
+  .cap .play { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; opacity: .95; }
+  .cap .play svg { width: 16px; height: 16px; fill: var(--accent-ink); margin-left: 3px; }
+  .cap a:hover img, .cap a:focus-visible img { transform: scale(1.05); }
+  .cap span.t { display: block; margin-top: 10px; font-weight: 600; font-size: 15px; line-height: 1.4; }
+
+  /* about */
+  .about { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
+  .about p { color: var(--muted); margin: 0 0 18px; }
+  .facts h3 { font-size: 22px; margin: 0 0 10px; color: var(--accent); }
+  .facts ul { margin: 0 0 28px; padding: 0 0 0 20px; color: var(--muted); }
+  .facts li { margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .chips li { padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 15px; }
+  .level { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--text); margin: 14px 0 8px; }
+
+  /* contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(40px, 9vw, 96px); margin-bottom: 18px; }
+  .contact p { color: var(--muted); max-width: 40ch; margin: 0 auto 28px; }
+  .contact .ctas { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+  footer p { margin: 0; }
+
+  /* lightbox */
+  dialog { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); width: 100%; color: #efebf6; }
+  dialog::backdrop { background: rgba(6, 5, 10, .92); }
+  dialog figure { margin: 0; }
+  dialog img { width: 100%; border-radius: 12px; max-height: 78vh; object-fit: contain; background: #000; }
+  dialog figcaption { text-align: center; margin-top: 10px; font-size: 15px; color: #d6d0e2; }
+  .lb-ctl { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .lb-ctl button { font: 700 15px/1 var(--sans); color: #0e0c15; background: #efebf6; border: 0; border-radius: 999px; padding: 12px 18px; min-height: 44px; cursor: pointer; }
+  .lb-ctl button:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Jeremy Barretta, back to top">J.B.</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#games">Games</a>
+      <a href="#capture">Capture</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-pressed="false">Light mode</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img src="img/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="wrap">
+      <p class="kicker">Game Designer</p>
+      <h1>Jeremy<br>Barretta</h1>
+      <p class="lede">I'm a Los Angeles-based Game Designer specializing in Systems and Narrative Design.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#games">See my games</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="games-h">My Games</h2>
+        <p>Here is a selection of the game projects I have worked on both in and out of school.</p>
+      </div>
+
+      <article class="feature" aria-labelledby="wt-h">
+        <div class="art"><img src="img/wt-key.webp" alt="War-Torn key art, the party resting around a campfire at night" width="1200" height="724" loading="lazy"></div>
+        <div>
+          <p class="num">01 / Latest project, 2025</p>
+          <h3 id="wt-h">War-Torn</h3>
+          <ul class="tags"><li>Turn based JRPG</li><li>Solo developer</li></ul>
+          <p>Created as my second Senior Capstone Project, War-Torn is a turn-based JRPG I developed solely. The game features a unique point-based system for character actions and features a fleshed-out story that spans about an hour's worth of playtime. Including over 100 lines of voiced dialogue. The game also features a sub-class system, allowing the player to equip their characters with a second set of skills.</p>
+          <div class="ctas">
+            <a class="btn solid" href="https://1drv.ms/u/c/e05c1e61198011af/Ee0ePdnCuv9NojJpZS2VSCoB0IOdsFYabQiuJcQbHyrG_A?e=7OjtkK" rel="noopener" target="_blank">Play War-Torn</a>
+            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQA2OBKAAVQ5RJJiuHQ-UbT6AW04YUUaxAZueswyuujTmp0?e=eAml6v" rel="noopener" target="_blank">Design document</a>
+          </div>
+          <div class="shots" data-set="War-Torn">
+            <button class="shot" type="button"><img src="img/hero.webp" alt="War-Torn battle, choosing an action with turn points" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-1.webp" alt="War-Torn combat in a desert canyon" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-2.webp" alt="War-Torn skill menu during a battle" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-4.webp" alt="War-Torn voiced dialogue scene" loading="lazy"></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature flip" aria-labelledby="sp-h">
+        <div class="art"><img src="img/sp-key.webp" alt="Spectre key art, a hooded figure under a moonlit sky" width="1200" height="724" loading="lazy"></div>
+        <div>
+          <p class="num">02</p>
+          <h3 id="sp-h">Spectre</h3>
+          <ul class="tags"><li>Souls-like</li><li>Solo developer</li></ul>
+          <p>Created as my first Senior Capstone Project, Spectre is a souls-like action game developed solely by me. It features both an ability and an upgrade system. The game uses custom motion-captured animations in both gameplay and cinematics. I both acted in and directed the motion capture for the cinematics.</p>
+          <div class="ctas">
+            <a class="btn solid" href="https://1drv.ms/u/c/e05c1e61198011af/ERzKTCbQFGRCl1KkXUE5c-QBySnmz8nnaxdzoMjXzHcBNA?e=ZmnwLH" rel="noopener" target="_blank">Play Spectre</a>
+            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQDL8p1bAZsJRKi_jdYdwgJQAcCP66Tn-mtwrlMMNqhGkS8" rel="noopener" target="_blank">Design document</a>
+          </div>
+          <div class="shots" data-set="Spectre">
+            <button class="shot" type="button"><img src="img/sp-1.webp" alt="Spectre cinematic in a gothic library" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-2.webp" alt="Spectre boss fight with Silas, Vampyric Historian" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-3.webp" alt="Spectre exploring a moonlit courtyard" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-4.webp" alt="Spectre boss fight, a second angle" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-5.webp" alt="Spectre motion captured cinematic" loading="lazy"></button>
+          </div>
+        </div>
+      </article>
+
+      <h3 style="margin-top:20px">More games</h3>
+      <div class="grid" style="margin-top:18px">
+        <article class="card">
+          <div class="logo"><img src="img/logo-nn.webp" alt="Numerical Num-Nums logo" width="800" height="214" loading="lazy"></div>
+          <div class="body">
+            <p class="role">Lead programmer, group project</p>
+            <p>Numerical Num-Nums is a simple edutainment game that teaches basic fraction mathematics. This was a group project in which I played the role of the lead programmer, creating the system for generating the current set of questions.</p>
+            <button class="more" type="button" data-img="img/nn-1.webp" data-alt="Numerical Num-Nums screenshot, a purple starfield">View screenshot</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="logo"><img src="img/logo-verse.webp" alt="Verse logo" width="800" height="128" loading="lazy"></div>
+          <div class="body">
+            <p class="role">Programmer and narrative designer</p>
+            <p>Verse is a 3D puzzle game that follows Vettel as he searches the depths of the multiverse for his lost love, Lumay. I worked as a programmer and narrative designer on this project, programming the universe swapping mechanics as well as writing and implementing the cinematics.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capture" class="alt" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cap-h">Game Capture Work</h2>
+        <p>Trailers I captured gameplay for.</p>
+      </div>
+      <ul class="studios" aria-label="Studios"><li>Buddha Jones</li><li>Petrol Advertising</li></ul>
+      <ul class="cap" id="cap-list"></ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="about-h" style="margin-bottom:24px">About Me</h2>
+        <p>Jeremy is a recent graduate from Woodbury University with a Bachelor of Fine Arts in Game Design. During his time at WU, Jeremy has learned programming, level design, user experience design, and virtual reality development. He has also taken classes that focus on narrative design and screenwriting.</p>
+        <p>Over the years of attending WU, he has discovered a love of systems design and finds himself often trying to break down how the games he plays operate. In his studies, he has worked in both group and solo settings, learning time and team management tools like Jira and version control applications like GitHub. During his senior year, he has solo-developed two senior capstone projects, the gothic-inspired Soulslike Spectre and the JRPG-inspired War-Torn.</p>
+        <p>Video games have always been an important part of his life from an early age, and they have been able to help him meet so many amazing people. Jeremy has always loved stories and adores the way video games can elevate their stories. He hopes to do the same for others in the games that he can create.</p>
+      </div>
+      <div class="facts">
+        <h3>Education</h3>
+        <ul><li>BFA Game Art &amp; Design, Woodbury University</li></ul>
+        <h3>Awards &amp; Accolades</h3>
+        <ul>
+          <li>President's Award</li>
+          <li>Certificate of Academic Excellence, Game Art &amp; Design</li>
+          <li>Outstanding Performance by a Senior, Game Design</li>
+          <li>Graduated with Honors</li>
+        </ul>
+        <h3>Skills</h3>
+        <p class="level">Advanced</p>
+        <ul class="chips"><li>Unity 3D</li><li>C#</li><li>Photoshop</li><li>Illustrator</li></ul>
+        <p class="level">Proficient</p>
+        <ul class="chips"><li>Figma</li><li>Unreal Engine</li><li>VR Development</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let's make<br>something</h2>
+      <p>Email or LinkedIn, whichever is easier.</p>
+      <div class="ctas">
+        <a class="btn solid" href="mailto:barrettajeremy10@gmail.com">barrettajeremy10@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jeremy-barretta/" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Site design by Vi Ellis.</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Screenshot viewer">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="lb-ctl">
+    <button type="button" id="lb-prev">Previous</button>
+    <button type="button" id="lb-close">Close</button>
+    <button type="button" id="lb-next">Next</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  /* capture reel, in the order his site lists them */
+  var CAP = [
+    ['UBaE4K_cUHo', 'Monopoly Star Wars Heroes vs. Villains, Gameplay Overview Trailer'],
+    ['f0eA9zfwrRA', 'State of Decay 3, Early Access Release Date Reveal Trailer'],
+    ['kfDcQB6KPME', 'Season 05 Launch Trailer, Call of Duty Warzone and Black Ops 7'],
+    ['ZRA24kqGCg8', 'Monopoly Star Wars Heroes vs. Villains, Launch Trailer'],
+    ['eoLOzgHvKxQ', 'State of Decay 3 Official Gameplay Reveal, Xbox Games Showcase 2026'],
+    ['5y4Le4sMtMk', 'Kiln, Official Launch Trailer'],
+    ['1amEFzuQdxw', 'Ready or Not, The Fifth Gate Official Launch Trailer'],
+    ['MS-5d-WuJFY', 'Squad is Coming to Console, Announcement Trailer'],
+    ['VEXxEH8NQe0', 'Little Nightmares III, Alone Trailer'],
+    ['5xrVTBvS7o0', 'DEFECT, Gameplay Reveal Trailer'],
+    ['O0d9sqm5LX0', 'DEFECT, Extended Gameplay Reveal Trailer']
+  ];
+  var list = document.getElementById('cap-list');
+  CAP.forEach(function (c, i) {
+    var li = document.createElement('li');
+    var n = String(i + 1).padStart(2, '0');
+    li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + c[0] + '" rel="noopener" target="_blank">' +
+      '<span class="thumb"><img src="img/cap-' + n + '.webp" alt="" width="640" height="360" loading="lazy">' +
+      '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0 L10 6 L0 12 Z"/></svg></span></span>' +
+      '<span class="t"></span></a>';
+    li.querySelector('.t').textContent = c[1];
+    li.querySelector('a').setAttribute('aria-label', c[1] + ', watch on YouTube, opens in a new tab');
+    list.appendChild(li);
+  });
+
+  /* theme: follows the system until the visitor picks */
+  var root = document.documentElement, tbtn = document.querySelector('.theme');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    tbtn.textContent = t === 'light' ? 'Dark mode' : 'Light mode';
+    tbtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f6f4fa' : '#0e0c15';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('jb-theme'); } catch (e) {}
+  apply(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  tbtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(t);
+    try { localStorage.setItem('jb-theme', t); } catch (e) {}
+  });
+
+  /* lightbox */
+  var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  var set = [], idx = 0, opener = null;
+  function show() { img.src = set[idx].src; img.alt = set[idx].alt; cap.textContent = set[idx].alt + (set.length > 1 ? '  (' + (idx + 1) + ' of ' + set.length + ')' : ''); }
+  function open(items, i, from) {
+    set = items; idx = i; opener = from; show();
+    document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = items.length < 2;
+    lb.showModal();
+  }
+  document.querySelectorAll('.shots').forEach(function (g) {
+    var btns = [].slice.call(g.querySelectorAll('.shot'));
+    var items = btns.map(function (b) { var im = b.querySelector('img'); return { src: im.getAttribute('src'), alt: im.alt }; });
+    btns.forEach(function (b, i) {
+      b.setAttribute('aria-label', 'Enlarge, ' + items[i].alt);
+      b.addEventListener('click', function () { open(items, i, b); });
+    });
+  });
+  document.querySelectorAll('button.more[data-img]').forEach(function (b) {
+    b.addEventListener('click', function () { open([{ src: b.dataset.img, alt: b.dataset.alt }], 0, b); });
+  });
+  function step(d) { idx = (idx + d + set.length) % set.length; show(); }
+  document.getElementById('lb-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('lb-next').addEventListener('click', function () { step(1); });
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' && set.length > 1) step(-1);
+    if (e.key === 'ArrowRight' && set.length > 1) step(1);
+  });
+  lb.addEventListener('close', function () { if (opener) opener.focus(); });
+})();
+</script>
+</body>
+</html>

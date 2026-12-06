@@ -80,6 +80,7 @@
   @media (min-width: 900px) { .feature { grid-template-columns: 1.2fr 1fr; gap: 48px; } .feature.flip .art { order: 2; } }
   .art { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
   .art img { width: 100%; aspect-ratio: 1200 / 724; object-fit: cover; }
+  .art:hover {border-color: var(--accent); transform: translateY(-15px); }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
   .tags li { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--text); }
   .num { font: 800 15px/1 var(--display); color: var(--accent); letter-spacing: .2em; margin: 0 0 8px; }
@@ -96,13 +97,14 @@
   .card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
   .card .logo { background: #000; aspect-ratio: 16 / 7; display: grid; place-items: center; padding: 18px; }
   .card .logo img { max-height: 100%; width: auto; object-fit: contain; }
-  .card .body { padding: 20px 22px 24px; }
+  .card .body { flex: 1; display: flex; flex-direction: column; padding: 20px 22px 24px; }
   .card .body p { margin: 0 0 14px; color: var(--muted); }
   .card .role { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
-  .card a.more { font-weight: 700; text-decoration: none; }
+  .card a.more { font-weight: 700; text-decoration: none; margin-top : auto; align-self: flex-start;}
   .card a.more::after { content: ""; position: absolute; inset: 0; }
   .card button.more { font: 700 16px/1.4 var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: zoom-in; }
   .card button.more::after { content: ""; position: absolute; inset: 0; }
+  .card.more {margin-top : auto; align-self: flex-start;}
 
   /* capture */
   .studios { display: flex; flex-wrap: wrap; gap: 10px; margin: -14px 0 30px; padding: 0; list-style: none; }
@@ -166,14 +168,14 @@
 
 <main id="top">
   <div class="hero">
-    <img src="img/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <img src="img/banner_gif.gif" alt="" width="1600" height="900" fetchpriority="high">
     <div class="wrap">
       <p class="kicker">Game Designer</p>
       <h1>Jeremy<br>Barretta</h1>
       <p class="lede">I'm a Los Angeles-based Game Designer specializing in Systems and Narrative Design.</p>
       <div class="ctas">
-        <a class="btn solid" href="#games">See my games</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn solid" href="#games">See My Games</a>
+        <a class="btn ghost" href="#contact">Get In Touch</a>
       </div>
     </div>
   </div>
@@ -182,31 +184,31 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="games-h">My Games</h2>
-        <p>Here is a selection of the game projects I have worked on both in and out of school.</p>
+        <p>A Selection of the Game Projects I Have Worked on Both In and Out of School.</p>
       </div>
 
       <article class="feature" aria-labelledby="wt-h">
-        <div class="art"><img src="img/wt-key.webp" alt="War-Torn key art, the party resting around a campfire at night" width="1200" height="724" loading="lazy"></div>
+        <div class="art"><a href="https://youtu.be/GOKvxUITXJY" target="_blank"><img src="img/wt-key.webp" alt="War-Torn Key Art" width="1200" height="724" loading="lazy"></a></div>
         <div>
-          <p class="num">01 / Latest project, 2025</p>
+          <p class="num">01</p>
           <h3 id="wt-h">War-Torn</h3>
           <ul class="tags"><li>Turn based JRPG</li><li>Solo developer</li></ul>
           <p>Created as my second Senior Capstone Project, War-Torn is a turn-based JRPG I developed solely. The game features a unique point-based system for character actions and features a fleshed-out story that spans about an hour's worth of playtime. Including over 100 lines of voiced dialogue. The game also features a sub-class system, allowing the player to equip their characters with a second set of skills.</p>
           <div class="ctas">
             <a class="btn solid" href="https://1drv.ms/u/c/e05c1e61198011af/Ee0ePdnCuv9NojJpZS2VSCoB0IOdsFYabQiuJcQbHyrG_A?e=7OjtkK" rel="noopener" target="_blank">Play War-Torn</a>
-            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQA2OBKAAVQ5RJJiuHQ-UbT6AW04YUUaxAZueswyuujTmp0?e=eAml6v" rel="noopener" target="_blank">Design document</a>
+            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQA2OBKAAVQ5RJJiuHQ-UbT6AW04YUUaxAZueswyuujTmp0?e=eAml6v" rel="noopener" target="_blank">Design Document</a>
           </div>
           <div class="shots" data-set="War-Torn">
             <button class="shot" type="button"><img src="img/hero.webp" alt="War-Torn Battle Menu" loading="lazy"></button>
             <button class="shot" type="button"><img src="img/wt-1.webp" alt="War-Torn Combat" loading="lazy"></button>
             <button class="shot" type="button"><img src="img/wt-2.webp" alt="War-Torn Skills Menu" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/wt-4.webp" alt="War-Torn Voiced Dialogue Scene" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-4.webp" alt="War-Torn Voiced Dialogue" loading="lazy"></button>
           </div>
         </div>
       </article>
 
       <article class="feature flip" aria-labelledby="sp-h">
-        <div class="art"><img src="img/sp-key.webp" alt="Spectre key art, a hooded figure under a moonlit sky" width="1200" height="724" loading="lazy"></div>
+        <div class="art"><a href="https://youtu.be/9MJEwlSB4sY" target="_blank"><img src="img/sp-key.webp" alt="Spectre Key Art" width="1200" height="724" loading="lazy"></a></div>
         <div>
           <p class="num">02</p>
           <h3 id="sp-h">Spectre</h3>
@@ -214,14 +216,14 @@
           <p>Created as my first Senior Capstone Project, Spectre is a souls-like action game developed solely by me. It features both an ability and an upgrade system. The game uses custom motion-captured animations in both gameplay and cinematics. I both acted in and directed the motion capture for the cinematics.</p>
           <div class="ctas">
             <a class="btn solid" href="https://1drv.ms/u/c/e05c1e61198011af/ERzKTCbQFGRCl1KkXUE5c-QBySnmz8nnaxdzoMjXzHcBNA?e=ZmnwLH" rel="noopener" target="_blank">Play Spectre</a>
-            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQDL8p1bAZsJRKi_jdYdwgJQAcCP66Tn-mtwrlMMNqhGkS8" rel="noopener" target="_blank">Design document</a>
+            <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQDL8p1bAZsJRKi_jdYdwgJQAcCP66Tn-mtwrlMMNqhGkS8" rel="noopener" target="_blank">Design Document</a>
           </div>
           <div class="shots" data-set="Spectre">
             <button class="shot" type="button"><img src="img/sp-1.webp" alt="Spectre Library Cinematic" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-2.webp" alt="Spectre Boss Fight" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-3.webp" alt="Spectre Gameplay Screenshot" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-4.webp" alt="Spectre Boss Fight" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-5.webp" alt="Spectre Motion Captured Cinematic" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-2.webp" alt="Spectre Boss Fight Cinematic" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-3.webp" alt="Spectre Boss Fight" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-4.webp" alt="Spectre Combat" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-5.webp" alt="Spectre Boss Fight" loading="lazy"></button>
           </div>
         </div>
       </article>
@@ -233,7 +235,7 @@
           <div class="body">
             <p class="role">Lead programmer, group project</p>
             <p>Numerical Num-Nums is a simple edutainment game that teaches basic fraction mathematics. This was a group project in which I played the role of the lead programmer, creating the system for generating the current set of questions.</p>
-            <button class="more" type="button" data-img="img/nn-1.webp" data-alt="Numerical Num-Nums screenshot, a purple starfield">View Trailer</button>
+            <a class = "more" href = "https://youtu.be/7lTSD-K4t2M" target="_blank">View Trailer</a>
           </div>
         </article>
         <article class="card">
@@ -241,6 +243,7 @@
           <div class="body">
             <p class="role">Programmer and narrative designer</p>
             <p>Verse is a 3D puzzle game that follows Vettel as he searches the depths of the multiverse for his lost love, Lumay. I worked as a programmer and narrative designer on this project, programming the universe swapping mechanics as well as writing and implementing the cinematics.</p>
+            <a class = "more" href = "https://youtu.be/GbriwdbZbTw" target="_blank">View Trailer</a>
           </div>
         </article>
       </div>
@@ -251,7 +254,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="cap-j">Game Capture Work</h2>
-        <p>Trailers I captured gameplay for.</p>
+        <p>Trailers Featuring My Work as a Game Capture Artist</p>
       </div>
       <div style="margin-top:20px"><h3 id="cap-h">BUDDHA JONES</h3></div>
        <ul class="cap" id="cap-listB"></ul>

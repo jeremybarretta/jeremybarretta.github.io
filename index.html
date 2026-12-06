@@ -29,21 +29,6 @@
     --text: #17131f; --muted: #4b4459; --accent: #1d4ed8; --accent-ink: #ffffff;
     --hero-fade: 246, 244, 250;
   }
-  .hide{
-    visibility: hidden;
-  }
-  .show{
-    visibility: visible;
-  }
-  .filterButton{
-    font-weight: 700; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); 
-  }
-
-  .filterBuddhaJones{
-  }
-
-  .filterPetrolAd{
-  }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -131,7 +116,6 @@
   .cap .play svg { width: 16px; height: 16px; fill: var(--accent-ink); margin-left: 3px; }
   .cap a:hover img, .cap a:focus-visible img { transform: scale(1.05); }
   .cap span.t { display: block; margin-top: 10px; font-weight: 600; font-size: 15px; line-height: 1.4; }
-
   /* about */
   .about { display: grid; gap: 40px; }
   @media (min-width: 900px) { .about { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
@@ -213,10 +197,10 @@
             <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQA2OBKAAVQ5RJJiuHQ-UbT6AW04YUUaxAZueswyuujTmp0?e=eAml6v" rel="noopener" target="_blank">Design document</a>
           </div>
           <div class="shots" data-set="War-Torn">
-            <button class="shot" type="button"><img src="img/hero.webp" alt="War-Torn battle, choosing an action with turn points" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/wt-1.webp" alt="War-Torn combat in a desert canyon" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/wt-2.webp" alt="War-Torn skill menu during a battle" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/wt-4.webp" alt="War-Torn voiced dialogue scene" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/hero.webp" alt="War-Torn Battle Menu" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-1.webp" alt="War-Torn Combat" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-2.webp" alt="War-Torn Skills Menu" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/wt-4.webp" alt="War-Torn Voiced Dialogue Scene" loading="lazy"></button>
           </div>
         </div>
       </article>
@@ -233,11 +217,11 @@
             <a class="btn ghost" href="https://1drv.ms/b/c/e05c1e61198011af/IQDL8p1bAZsJRKi_jdYdwgJQAcCP66Tn-mtwrlMMNqhGkS8" rel="noopener" target="_blank">Design document</a>
           </div>
           <div class="shots" data-set="Spectre">
-            <button class="shot" type="button"><img src="img/sp-1.webp" alt="Spectre cinematic in a gothic library" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-2.webp" alt="Spectre boss fight with Silas, Vampyric Historian" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-3.webp" alt="Spectre exploring a moonlit courtyard" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-4.webp" alt="Spectre boss fight, a second angle" loading="lazy"></button>
-            <button class="shot" type="button"><img src="img/sp-5.webp" alt="Spectre motion captured cinematic" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-1.webp" alt="Spectre Library Cinematic" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-2.webp" alt="Spectre Boss Fight" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-3.webp" alt="Spectre Gameplay Screenshot" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-4.webp" alt="Spectre Boss Fight" loading="lazy"></button>
+            <button class="shot" type="button"><img src="img/sp-5.webp" alt="Spectre Motion Captured Cinematic" loading="lazy"></button>
           </div>
         </div>
       </article>
@@ -266,11 +250,13 @@
   <section id="capture" class="alt" aria-labelledby="cap-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="cap-h">Game Capture Work</h2>
+        <h2 id="cap-j">Game Capture Work</h2>
         <p>Trailers I captured gameplay for.</p>
       </div>
-      <div class="studios" aria-label="Studios"> Filter: <button class=".filterButton">Buddha Jones</button><button>Petrol Advertising</button></div>
-      <ul class="cap" id="cap-list"></ul>
+      <div style="margin-top:20px"><h3 id="cap-h">BUDDHA JONES</h3></div>
+       <ul class="cap" id="cap-listB"></ul>
+      <div style="margin-top:20px"><h3 id="cap-h">PETROL ADVERTISING</h3></div>
+      <ul class="cap" id="cap-listP"></ul>
     </div>
   </section>
 
@@ -303,8 +289,8 @@
 
   <section id="contact" class="alt contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <h2 id="contact-h">Let's make<br>something</h2>
-      <p>Email or LinkedIn, whichever is easier.</p>
+      <h2 id="contact-h">Contact<br>Information</h2>
+      <p>Email & LinkedIn</p>
       <div class="ctas">
         <a class="btn solid" href="mailto:barrettajeremy10@gmail.com">barrettajeremy10@gmail.com</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/jeremy-barretta/" rel="noopener" target="_blank">LinkedIn</a>
@@ -328,30 +314,79 @@
 <script>
 (function () {
   /* capture reel, in the order his site lists them */
-  var CAP = [
+  var CAPBOld = [
     ['UBaE4K_cUHo', 'Monopoly Star Wars Heroes vs. Villains | Gameplay Overview Trailer'],
     ['f0eA9zfwrRA', 'State of Decay 3 | Early Access Release Date Reveal Trailer'],
     ['kfDcQB6KPME', 'Season 05 Launch Trailer | Call of Duty Warzone and Black Ops 7'],
     ['ZRA24kqGCg8', 'Monopoly Star Wars Heroes vs. Villains | Launch Trailer'],
     ['eoLOzgHvKxQ', 'State of Decay 3 Official Gameplay Reveal | Xbox Games Showcase 2026'],
     ['5y4Le4sMtMk', 'Kiln | Official Launch Trailer'],
+  ];
+
+  var CAPB = [
+    {
+      url : 'UBaE4K_cUHo',
+      title : 'Monopoly Star Wars Heroes vs. Villains | Gameplay Overview Trailer'
+    },
+    
+    {
+      url : 'f0eA9zfwrRA',
+      title : 'State of Decay 3 | Early Access Release Date Reveal Trailer'
+    },
+
+    {
+      url : 'kfDcQB6KPME',
+      title : 'Season 05 Launch Trailer | Call of Duty Warzone and Black Ops 7'
+    },
+
+    {
+      url : 'ZRA24kqGCg8',
+      title : 'Monopoly Star Wars Heroes vs. Villains | Launch Trailer'
+    },
+    
+    {
+      url : 'eoLOzgHvKxQ',
+      title : 'State of Decay 3 Official Gameplay Reveal | Xbox Games Showcase 2026'
+    },
+    
+    {
+      url : '5y4Le4sMtMk',
+      title : 'Kiln | Official Launch Trailer'
+    },
+  ];
+  var listB = document.getElementById('cap-listB');
+  CAPB.forEach(function (c, i) {
+    var li = document.createElement('li');
+    var n = String(i + 1).padStart(2, '0');
+    li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + c.url + '" rel="noopener" target="_blank">' +
+      '<span class="thumb"><img src="img/b_cap-' + n + '.webp" alt="" width="640" height="360" loading="lazy">' +
+      '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0 L10 6 L0 12 Z"/></svg></span></span>' +
+      '<span class="t"></span></a>';
+    li.querySelector('.t').textContent = c.title;
+    li.querySelector('a').setAttribute('aria-label', c.title + ', watch on YouTube, opens in a new tab');
+    listB.appendChild(li);
+  });
+
+
+    var CAPP = [
     ['1amEFzuQdxw', 'Ready or Not | The Fifth Gate Official Launch Trailer'],
     ['MS-5d-WuJFY', 'Squad is Coming to Console | Announcement Trailer'],
     ['VEXxEH8NQe0', 'Little Nightmares III | Alone Trailer'],
     ['5xrVTBvS7o0', 'DEFECT | Gameplay Reveal Trailer'],
     ['O0d9sqm5LX0', 'DEFECT | Extended Gameplay Reveal Trailer'],
   ];
-  var list = document.getElementById('cap-list');
-  CAP.forEach(function (c, i) {
+
+  var listP = document.getElementById('cap-listP');
+  CAPP.forEach(function (c, i) {
     var li = document.createElement('li');
     var n = String(i + 1).padStart(2, '0');
     li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + c[0] + '" rel="noopener" target="_blank">' +
-      '<span class="thumb"><img src="img/cap-' + n + '.webp" alt="" width="640" height="360" loading="lazy">' +
+      '<span class="thumb"><img src="img/p_cap-' + n + '.webp" alt="" width="640" height="360" loading="lazy">' +
       '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0 L10 6 L0 12 Z"/></svg></span></span>' +
       '<span class="t"></span></a>';
     li.querySelector('.t').textContent = c[1];
     li.querySelector('a').setAttribute('aria-label', c[1] + ', watch on YouTube, opens in a new tab');
-    list.appendChild(li);
+    listP.appendChild(li);
   });
 
   /* theme: follows the system until the visitor picks */
